@@ -5,6 +5,7 @@ export const API_ENDPOINTS = {
   auth: `${API_BASE_URL}:8081/auth`,
   users: `${API_BASE_URL}:8082/users`,
   workouts: `${API_BASE_URL}:8083/workouts`,
+  marketplace: `${API_BASE_URL}:8084/products`,
 } as const;
 
 // Token management

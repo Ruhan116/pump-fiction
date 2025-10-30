@@ -66,3 +66,24 @@ export interface WeekData {
   workoutCount: number;
   totalVolume: number;
 }
+
+// Marketplace types
+export interface Product {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  price: number;
+  imageUrl: string;
+  available: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProductsResponse {
+  content: Product[];
+  currentPage: number;
+  totalPages: number;
+  totalElements: number;
+  pageSize: number;
+}
