@@ -1,0 +1,12 @@
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\controller\UserController.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\dto\GoalsRequest.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\dto\GoalsResponse.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\dto\UserProfileResponse.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\kafka\UserKafkaConsumer.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\kafka\UserRegisteredEvent.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\model\Goals.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\model\UserProfile.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\repository\GoalsRepository.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\repository\UserProfileRepository.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\service\UserService.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\UserServiceApplication.java

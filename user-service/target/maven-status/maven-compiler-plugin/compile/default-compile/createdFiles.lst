@@ -1,0 +1,17 @@
+com\pump_fiction\user_service\dto\GoalsRequest.class
+com\pump_fiction\user_service\service\UserService.class
+com\pump_fiction\user_service\dto\GoalsResponse$GoalsResponseBuilder.class
+com\pump_fiction\user_service\kafka\UserRegisteredEvent$UserRegisteredEventBuilder.class
+com\pump_fiction\user_service\kafka\UserRegisteredEvent.class
+com\pump_fiction\user_service\model\UserProfile$UserProfileBuilder.class
+com\pump_fiction\user_service\dto\UserProfileResponse.class
+com\pump_fiction\user_service\repository\GoalsRepository.class
+com\pump_fiction\user_service\UserServiceApplication.class
+com\pump_fiction\user_service\kafka\UserKafkaConsumer.class
+com\pump_fiction\user_service\controller\UserController.class
+com\pump_fiction\user_service\model\UserProfile.class
+com\pump_fiction\user_service\dto\UserProfileResponse$UserProfileResponseBuilder.class
+com\pump_fiction\user_service\model\Goals$GoalsBuilder.class
+com\pump_fiction\user_service\model\Goals.class
+com\pump_fiction\user_service\repository\UserProfileRepository.class
+com\pump_fiction\user_service\dto\GoalsResponse.class

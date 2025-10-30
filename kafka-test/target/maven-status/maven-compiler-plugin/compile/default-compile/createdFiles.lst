@@ -1,0 +1,6 @@
+com\pump_fiction\kafka_test\controller\KafkaTestController.class
+com\pump_fiction\kafka_test\service\KafkaProducerService.class
+com\pump_fiction\kafka_test\service\KafkaConsumerService.class
+com\pump_fiction\kafka_test\model\TestMessage$TestMessageBuilder.class
+com\pump_fiction\kafka_test\model\TestMessage.class
+com\pump_fiction\kafka_test\KafkaTestApplication.class
