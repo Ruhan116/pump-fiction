@@ -24,4 +24,7 @@ public class WorkoutUpdateRequest {
     @Min(value = 0, message = "Weight must be at least 0")
     @Max(value = 9999, message = "Weight must not exceed 9999")
     private Double weight;
+    
+    @Size(max = 500, message = "Notes must not exceed 500 characters")
+    private String notes;
 }

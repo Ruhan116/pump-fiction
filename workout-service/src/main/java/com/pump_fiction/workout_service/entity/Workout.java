@@ -40,6 +40,9 @@ public class Workout {
     @Column(nullable = false)
     private Double weight;
     
+    @Column(length = 500)
+    private String notes;
+    
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;

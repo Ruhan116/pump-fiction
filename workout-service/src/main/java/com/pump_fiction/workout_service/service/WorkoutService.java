@@ -32,6 +32,7 @@ public class WorkoutService {
         workout.setSets(request.getSets());
         workout.setReps(request.getReps());
         workout.setWeight(request.getWeight());
+        workout.setNotes(request.getNotes());
         
         Workout saved = workoutRepository.save(workout);
         return toResponse(saved);
@@ -96,6 +97,9 @@ public class WorkoutService {
         if (request.getWeight() != null) {
             workout.setWeight(request.getWeight());
         }
+        if (request.getNotes() != null) {
+            workout.setNotes(request.getNotes());
+        }
         
         Workout updated = workoutRepository.save(workout);
         return toResponse(updated);
@@ -148,6 +152,7 @@ public class WorkoutService {
             workout.getSets(),
             workout.getReps(),
             workout.getWeight(),
+            workout.getNotes(),
             workout.getCreatedAt(),
             workout.getUpdatedAt()
         );

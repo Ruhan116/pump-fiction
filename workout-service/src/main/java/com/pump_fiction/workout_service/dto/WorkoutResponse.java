@@ -18,6 +18,7 @@ public class WorkoutResponse {
     private Integer sets;
     private Integer reps;
     private Double weight;
+    private String notes;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }
