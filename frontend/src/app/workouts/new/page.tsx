@@ -102,6 +102,23 @@ export default function NewWorkoutPage() {
             </div>
             <h1 className="text-xl font-bold text-white">PumpFiction</h1>
           </div>
+          <nav className="flex gap-2">
+            <Link href="/dashboard">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Dashboard</Button>
+            </Link>
+            <Link href="/workouts">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Workouts</Button>
+            </Link>
+            <Link href="/marketplace">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Marketplace</Button>
+            </Link>
+            <Link href="/progress">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Progress</Button>
+            </Link>
+            <Link href="/profile">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Profile</Button>
+            </Link>
+          </nav>
         </div>
       </header>
 

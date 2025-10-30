@@ -78,18 +78,23 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
               <p className="text-sm text-white/80">Marketplace</p>
             </div>
           </div>
-          <div className="flex items-center space-x-4">
+          <nav className="flex gap-2">
             <Link href="/dashboard">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">
-                Dashboard
-              </Button>
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Dashboard</Button>
+            </Link>
+            <Link href="/workouts">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Workouts</Button>
+            </Link>
+            <Link href="/marketplace">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Marketplace</Button>
+            </Link>
+            <Link href="/progress">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Progress</Button>
             </Link>
             <Link href="/profile">
-              <Button variant="ghost" size="icon" className="text-white hover:bg-white/20">
-                <User className="h-5 w-5" />
-              </Button>
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Profile</Button>
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
 

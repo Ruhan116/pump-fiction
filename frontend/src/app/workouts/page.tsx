@@ -87,6 +87,9 @@ export default function WorkoutsPage() {
             <Link href="/workouts">
               <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Workouts</Button>
             </Link>
+            <Link href="/marketplace">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Marketplace</Button>
+            </Link>
             <Link href="/progress">
               <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Progress</Button>
             </Link>
