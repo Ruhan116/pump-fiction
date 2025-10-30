@@ -57,6 +57,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const userData = await apiFetch<User>(`${API_ENDPOINTS.auth}/me`);
       setUser(userData);
+      TokenStorage.setUserId(userData.userId);
     } catch (error) {
       console.error('Failed to refresh user:', error);
       throw error;
