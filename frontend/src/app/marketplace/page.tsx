@@ -102,9 +102,9 @@ export default function MarketplacePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
+    <div className="min-h-screen bg-[hsl(var(--background))]">
       {/* Header */}
-      <header className="border-b bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
+      <header className="border-b border-[hsl(var(--border))] bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <div className="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
@@ -134,10 +134,10 @@ export default function MarketplacePage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">
+          <h2 className="text-3xl font-bold mb-2">
             Welcome, {user?.name}! 💪
           </h2>
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             Browse our premium fitness products to support your journey
           </p>
         </div>
@@ -187,15 +187,15 @@ export default function MarketplacePage() {
 
         {!products && !productsError && (
           <div className="text-center py-12">
-            <p className="text-gray-600">Loading products...</p>
+            <p className="text-muted-foreground">Loading products...</p>
           </div>
         )}
 
         {products && products.content.length === 0 && (
           <div className="text-center py-12">
-            <ShoppingBag className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-600 text-lg">No products found</p>
-            <p className="text-gray-500 text-sm mt-2">
+            <ShoppingBag className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+            <p className="text-muted-foreground text-lg">No products found</p>
+            <p className="text-muted-foreground text-sm mt-2">
               Try adjusting your search or filters
             </p>
           </div>
@@ -257,7 +257,7 @@ export default function MarketplacePage() {
                 >
                   Previous
                 </Button>
-                <span className="text-sm text-gray-600">
+                <span className="text-sm text-muted-foreground">
                   Page {currentPage + 1} of {products.totalPages}
                 </span>
                 <Button

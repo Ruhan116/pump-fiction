@@ -65,9 +65,9 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
+    <div className="min-h-screen bg-[hsl(var(--background))]">
       {/* Header */}
-      <header className="border-b bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
+      <header className="border-b border-[hsl(var(--border))] bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <div className="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
@@ -116,7 +116,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
         {/* Loading State */}
         {!product && !productError && (
           <div className="text-center py-12">
-            <p className="text-gray-600">Loading product details...</p>
+            <p className="text-muted-foreground">Loading product details...</p>
           </div>
         )}
 
@@ -147,7 +147,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                 <span className="inline-block px-3 py-1 text-sm font-semibold text-purple-600 bg-purple-100 rounded mb-4">
                   {formatCategoryName(product.category)}
                 </span>
-                <h1 className="text-4xl font-bold text-gray-900 mb-4">
+                <h1 className="text-4xl font-bold mb-4">
                   {product.name}
                 </h1>
                 <p className="text-5xl font-bold text-purple-600 mb-6">
@@ -157,10 +157,10 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
               <Card>
                 <CardContent className="p-6">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-3">
+                  <h2 className="text-xl font-semibold mb-3">
                     Description
                   </h2>
-                  <p className="text-gray-700 leading-relaxed">
+                  <p className="text-muted-foreground leading-relaxed">
                     {product.description}
                   </p>
                 </CardContent>
@@ -168,10 +168,10 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
               <Card>
                 <CardContent className="p-6">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-3">
+                  <h2 className="text-xl font-semibold mb-3">
                     Product Details
                   </h2>
-                  <div className="space-y-2 text-gray-700">
+                  <div className="space-y-2">
                     <div className="flex justify-between py-2 border-b">
                       <span className="font-medium">Category:</span>
                       <span>{formatCategoryName(product.category)}</span>
@@ -212,7 +212,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                 </Button>
               </div>
 
-              <p className="text-sm text-gray-500 text-center">
+              <p className="text-sm text-muted-foreground text-center">
                 🚚 Free shipping on orders over $50
               </p>
             </div>
