@@ -1,0 +1,14 @@
+com\pump_fiction\marketplace_service\service\ProductService.class
+com\pump_fiction\marketplace_service\config\DataSeeder.class
+com\pump_fiction\marketplace_service\repository\ProductRepository.class
+com\pump_fiction\marketplace_service\entity\Product.class
+com\pump_fiction\marketplace_service\config\JwtAuthenticationFilter.class
+com\pump_fiction\marketplace_service\dto\ProductRequest.class
+com\pump_fiction\marketplace_service\controller\ProductController.class
+com\pump_fiction\marketplace_service\util\JwtUtil.class
+com\pump_fiction\marketplace_service\config\SecurityConfig.class
+com\pump_fiction\marketplace_service\config\OpenApiConfig.class
+com\pump_fiction\marketplace_service\dto\PagedResponse.class
+com\pump_fiction\marketplace_service\dto\ProductResponse.class
+com\pump_fiction\marketplace_service\dto\ProductUpdateRequest.class
+com\pump_fiction\marketplace_service\MarketplaceServiceApplication.class
