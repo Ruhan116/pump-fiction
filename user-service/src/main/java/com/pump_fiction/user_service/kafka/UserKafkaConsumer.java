@@ -17,7 +17,7 @@ public class UserKafkaConsumer {
         this.userProfileRepository = userProfileRepository;
     }
 
-    @KafkaListener(topics = "user.registered", groupId = "user-service-group")
+    @KafkaListener(topics = "user.registered", groupId = "user-service-group", autoStartup = "${kafka.consumer.enabled:false}")
     @Transactional
     public void handleUserRegistered(UserRegisteredEvent event) {
         log.info("📩 [USER-SERVICE] Received user.registered event for userId: {}", event.getUserId());

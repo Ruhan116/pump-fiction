@@ -43,6 +43,30 @@ public class UserService {
     }
 
     @Transactional
+    public UserProfileResponse createUserProfile(UUID userId, String email, String name, 
+                                                 String gender, Integer age, Double weight, Double height) {
+        // Check if profile already exists
+        if (userProfileRepository.existsById(userId)) {
+            throw new IllegalArgumentException("User profile already exists");
+        }
+
+        UserProfile profile = UserProfile.builder()
+                .userId(userId)
+                .email(email)
+                .name(name)
+                .gender(gender)
+                .age(age)
+                .weight(weight)
+                .height(height)
+                .build();
+
+        profile = userProfileRepository.save(profile);
+        log.info("Created user profile for userId: {}", userId);
+
+        return mapToUserProfileResponse(profile);
+    }
+
+    @Transactional
     public GoalsResponse upsertGoals(UUID userId, GoalsRequest request) {
         // Check if user exists
         if (!userProfileRepository.existsById(userId)) {

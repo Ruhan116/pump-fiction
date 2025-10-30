@@ -1,3 +1,5 @@
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\config\OpenApiConfig.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\config\SecurityConfig.java
 D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\controller\UserController.java
 D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\dto\GoalsRequest.java
 D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\dto\GoalsResponse.java
@@ -8,5 +10,8 @@ D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump
 D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\model\UserProfile.java
 D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\repository\GoalsRepository.java
 D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\repository\UserProfileRepository.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\security\JwtAuthenticationFilter.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\security\JwtUtil.java
+D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\security\SecurityUtils.java
 D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\service\UserService.java
 D:\Personal_Projects\PumpFiction\PumpFiction\user-service\src\main\java\com\pump_fiction\user_service\UserServiceApplication.java

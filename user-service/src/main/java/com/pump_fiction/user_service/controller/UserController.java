@@ -26,6 +26,22 @@ public class UserController {
         this.userService = userService;
     }
 
+    @PostMapping
+    @Operation(summary = "Create user profile")
+    public ResponseEntity<UserProfileResponse> createUserProfile(@RequestBody Map<String, Object> request) {
+        UUID userId = UUID.fromString((String) request.get("userId"));
+        String email = (String) request.get("email");
+        String name = (String) request.get("name");
+        String gender = (String) request.get("gender");
+        Integer age = (Integer) request.get("age");
+        Double weight = request.get("weight") != null ? ((Number) request.get("weight")).doubleValue() : null;
+        Double height = request.get("height") != null ? ((Number) request.get("height")).doubleValue() : null;
+        
+        log.info("Creating profile for userId: {}", userId);
+        UserProfileResponse response = userService.createUserProfile(userId, email, name, gender, age, weight, height);
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/{userId}")
     @Operation(summary = "Get user profile")
     public ResponseEntity<UserProfileResponse> getUserProfile(@PathVariable UUID userId) {

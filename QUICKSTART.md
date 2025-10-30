@@ -2,16 +2,16 @@
 
 ## What's Been Built
 
-Three Spring Boot microservices with Kafka integration:
+Three Spring Boot microservices for fitness tracking:
 
 1. **auth-service** (Port 8081) - User authentication & JWT tokens
 2. **user-service** (Port 8082) - User profiles & fitness goals
-3. **kafka-test** (Port 8083) - Kafka testing & demo
+3. **workout-service** (Port 8083) - Workout logging & tracking
 
 ## Architecture Highlights
 
-- ✅ **Event-Driven:** Kafka connects services asynchronously
-- ✅ **JWT Authentication:** Secure token-based auth with RS256
+- ✅ **Microservices:** 3 independent services with clear responsibilities
+- ✅ **JWT Authentication:** Secure token-based auth (HS512)
 - ✅ **Database per Service:** Each service has its own H2 database
 - ✅ **RESTful APIs:** All services expose REST endpoints
 - ✅ **API Documentation:** Swagger UI for all services
@@ -19,33 +19,27 @@ Three Spring Boot microservices with Kafka integration:
 
 ## 3-Minute Setup
 
-### 1. Start Kafka Broker
-```bash
-cd C:\kafka
-.\bin\windows\kafka-server-start.bat .\config\kraft\server.properties
-```
+### 1. Start Services (3 separate terminals)
 
-### 2. Start Services (3 separate terminals)
-
-**Terminal 1:**
-```bash
-cd auth-service
+**Terminal 1 - Auth Service:**
+```powershell
+cd d:\Personal_Projects\PumpFiction\PumpFiction\auth-service
 .\mvnw.cmd spring-boot:run
 ```
 
-**Terminal 2:**
-```bash
-cd user-service
+**Terminal 2 - User Service:**
+```powershell
+cd d:\Personal_Projects\PumpFiction\PumpFiction\user-service
 .\mvnw.cmd spring-boot:run
 ```
 
-**Terminal 3:**
-```bash
-cd kafka-test
+**Terminal 3 - Workout Service:**
+```powershell
+cd d:\Personal_Projects\PumpFiction\PumpFiction\workout-service
 .\mvnw.cmd spring-boot:run
 ```
 
-### 3. Test Kafka (30 seconds)
+### 2. Run Automated Tests
 
 ```powershell
 # Send message
