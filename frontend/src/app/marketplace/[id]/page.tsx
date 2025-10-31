@@ -1,14 +1,16 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import useSWR from 'swr';
 import { useAuth } from '@/lib/auth-context';
+import { useCart } from '@/lib/cart-context';
 import { apiFetch, API_ENDPOINTS } from '@/lib/api-client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ShoppingCart, Dumbbell, User } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { ArrowLeft, ShoppingCart, Dumbbell, Plus, Minus } from 'lucide-react';
 import type { Product } from '@/lib/types';
 
 const fetcher = (url: string) => apiFetch(url);
@@ -16,6 +18,9 @@ const fetcher = (url: string) => apiFetch(url);
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
   const router = useRouter();
   const { user, isLoading, isAuthenticated } = useAuth();
+  const { addToCart, cart } = useCart();
+  const [quantity, setQuantity] = useState(1);
+  const [showAddedNotification, setShowAddedNotification] = useState(false);
   const productId = params.id;
 
   useEffect(() => {
@@ -52,6 +57,24 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
     });
   };
 
+  const handleAddToCart = () => {
+    if (product) {
+      for (let i = 0; i < quantity; i++) {
+        addToCart({
+          productId: product.id,
+          name: product.name,
+          price: product.price,
+          imageUrl: product.imageUrl,
+          category: product.category,
+        });
+      }
+      setShowAddedNotification(true);
+      setTimeout(() => setShowAddedNotification(false), 3000);
+    }
+  };
+
+  const cartItemCount = cart.find(item => item.productId === productId)?.quantity || 0;
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -78,7 +101,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
               <p className="text-sm text-white/80">Marketplace</p>
             </div>
           </div>
-          <nav className="flex gap-2">
+          <nav className="flex gap-2 items-center">
             <Link href="/dashboard">
               <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Dashboard</Button>
             </Link>
@@ -93,6 +116,17 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
             </Link>
             <Link href="/profile">
               <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Profile</Button>
+            </Link>
+            <Link href="/marketplace/cart">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20 relative">
+                <ShoppingCart className="h-4 w-4 mr-1" />
+                Cart
+                {cart.length > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                    {cart.reduce((sum, item) => sum + item.quantity, 0)}
+                  </span>
+                )}
+              </Button>
             </Link>
           </nav>
         </div>
@@ -199,28 +233,65 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                 </CardContent>
               </Card>
 
-              <div className="flex gap-4">
-                <Button 
-                  size="lg" 
-                  className="flex-1"
-                  disabled={!product.available}
-                >
-                  <ShoppingCart className="h-5 w-5 mr-2" />
-                  {product.available ? 'Add to Cart' : 'Out of Stock'}
-                </Button>
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  disabled={!product.available}
-                >
-                  Buy Now
-                </Button>
-              </div>
+              {/* Quantity Selector */}
+              <Card>
+                <CardContent className="p-6">
+                  <h2 className="text-xl font-semibold mb-4">Quantity</h2>
+                  <div className="flex items-center gap-4 mb-6">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    >
+                      <Minus className="h-4 w-4" />
+                    </Button>
+                    <span className="text-2xl font-semibold w-16 text-center">
+                      {quantity}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setQuantity(quantity + 1)}
+                    >
+                      <Plus className="h-4 w-4" />
+                    </Button>
+                  </div>
 
-              <p className="text-sm text-muted-foreground text-center">
-                🚚 Free shipping on orders over $50
-              </p>
+                  <Button 
+                    size="lg" 
+                    className="w-full mb-4"
+                    disabled={!product.available}
+                    onClick={handleAddToCart}
+                  >
+                    <ShoppingCart className="h-5 w-5 mr-2" />
+                    {product.available ? 'Add to Cart' : 'Out of Stock'}
+                  </Button>
+
+                  <Link href="/marketplace/cart">
+                    <Button size="lg" variant="outline" className="w-full">
+                      View Cart {cart.length > 0 && `(${cart.reduce((sum, item) => sum + item.quantity, 0)})`}
+                    </Button>
+                  </Link>
+
+                  {cartItemCount > 0 && (
+                    <p className="text-sm text-muted-foreground text-center mt-4">
+                      {cartItemCount} {cartItemCount === 1 ? 'item' : 'items'} already in cart
+                    </p>
+                  )}
+
+                  <p className="text-sm text-muted-foreground text-center mt-4">
+                    🚚 Cash on Delivery Available
+                  </p>
+                </CardContent>
+              </Card>
             </div>
+          </div>
+        )}
+
+        {/* Added to Cart Notification */}
+        {showAddedNotification && (
+          <div className="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+            ✓ Added to cart!
           </div>
         )}
       </main>
