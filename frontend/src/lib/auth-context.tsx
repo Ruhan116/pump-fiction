@@ -36,6 +36,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  const refreshUser = useCallback(async () => {
+    try {
+      const userData = await apiFetch<User>(`${API_ENDPOINTS.auth}/me`);
+      setUser(userData);
+      TokenStorage.setUserId(userData.userId);
+    } catch (error) {
+      console.error('Failed to refresh user:', error);
+      throw error;
+    }
+  }, []);
+
   // Check if user is logged in on mount
   useEffect(() => {
     const initAuth = async () => {
@@ -51,18 +62,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     initAuth();
-  }, []);
-
-  const refreshUser = useCallback(async () => {
-    try {
-      const userData = await apiFetch<User>(`${API_ENDPOINTS.auth}/me`);
-      setUser(userData);
-      TokenStorage.setUserId(userData.userId);
-    } catch (error) {
-      console.error('Failed to refresh user:', error);
-      throw error;
-    }
-  }, []);
+  }, [refreshUser]);
 
   const login = useCallback(async (email: string, password: string) => {
     const response = await apiFetch<{

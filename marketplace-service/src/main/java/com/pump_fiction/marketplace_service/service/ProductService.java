@@ -125,7 +125,7 @@ public class ProductService {
         productRepository.save(product);
     }
     
-    private ProductResponse toResponse(Product product) {
+    public ProductResponse toResponse(Product product) {
         return new ProductResponse(
             product.getId(),
             product.getName(),
@@ -137,6 +137,10 @@ public class ProductService {
             product.getCreatedAt(),
             product.getUpdatedAt()
         );
+    }
+    
+    public ProductResponse mapToResponse(Product product) {
+        return toResponse(product);
     }
     
     private Sort buildSort(String sortParam) {
