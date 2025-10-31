@@ -9,7 +9,6 @@ import { useCart } from '@/lib/cart-context';
 import { apiFetch, API_ENDPOINTS } from '@/lib/api-client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ShoppingCart, Dumbbell, Plus, Minus } from 'lucide-react';
 import type { Product } from '@/lib/types';
 

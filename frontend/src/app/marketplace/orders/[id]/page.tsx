@@ -8,7 +8,6 @@ import { useAuth } from '@/lib/auth-context';
 import { apiFetch, API_ENDPOINTS } from '@/lib/api-client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Dumbbell, CheckCircle, Package, MapPin, Phone, Mail } from 'lucide-react';
 
 interface OrderItem {
@@ -143,9 +142,9 @@ export default function OrderDetailsPage() {
               <CardContent className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Status:</span>
-                  <Badge variant={order.status === 'PENDING' ? 'secondary' : 'default'}>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-purple-100 text-purple-800">
                     {order.status}
-                  </Badge>
+                  </span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Payment Method:</span>

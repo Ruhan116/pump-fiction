@@ -34,7 +34,7 @@ public class OrderService {
                     Product product = productRepository.findById(item.getProductId())
                             .orElseThrow(() -> new RuntimeException("Product not found: " + item.getProductId()));
                     
-                    if (!product.isAvailable()) {
+                    if (!product.getAvailable()) {
                         throw new RuntimeException("Product not available: " + product.getName());
                     }
                     
