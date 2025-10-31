@@ -9,18 +9,28 @@ import { useCart } from '@/lib/cart-context';
 import { apiFetch, API_ENDPOINTS } from '@/lib/api-client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ShoppingCart, Dumbbell, Plus, Minus } from 'lucide-react';
+import { ArrowLeft, Plus, Minus } from 'lucide-react';
 import type { Product } from '@/lib/types';
+import TopBar from '@/components/TopBar';
 
-const fetcher = (url: string) => apiFetch(url);
+const fetcher = <T,>(url: string): Promise<T> => apiFetch<T>(url);
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
+export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> | { id: string } }) {
   const router = useRouter();
   const { user, isLoading, isAuthenticated } = useAuth();
   const { addToCart, cart } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [showAddedNotification, setShowAddedNotification] = useState(false);
-  const productId = params.id;
+  const [productId, setProductId] = useState<string | null>(null);
+
+  // Handle async params in Next.js 15+
+  useEffect(() => {
+    const getParams = async () => {
+      const resolvedParams = await Promise.resolve(params);
+      setProductId(resolvedParams.id);
+    };
+    getParams();
+  }, [params]);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -29,10 +39,26 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   }, [isLoading, isAuthenticated, router]);
 
   // Fetch product details
-  const { data: product, error: productError } = useSWR<Product>(
+  const { data: product, error: productError, isLoading: productLoading } = useSWR<Product>(
     isAuthenticated && productId ? `${API_ENDPOINTS.marketplace}/${productId}` : null,
-    fetcher
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      shouldRetryOnError: false,
+    }
   );
+
+  // Debug logging
+  useEffect(() => {
+    console.log('Product Detail Page Debug:', {
+      isAuthenticated,
+      productId,
+      product,
+      productError,
+      productLoading,
+      url: isAuthenticated && productId ? `${API_ENDPOINTS.marketplace}/${productId}` : 'no url'
+    });
+  }, [isAuthenticated, productId, product, productError, productLoading]);
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -87,49 +113,14 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   }
 
   return (
-    <div className="min-h-screen bg-[hsl(var(--background))]">
-      {/* Header */}
-      <header className="border-b border-[hsl(var(--border))] bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <div className="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
-              <Dumbbell className="h-8 w-8 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-white">Pump Fiction</h1>
-              <p className="text-sm text-white/80">Marketplace</p>
-            </div>
-          </div>
-          <nav className="flex gap-2 items-center">
-            <Link href="/dashboard">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Dashboard</Button>
-            </Link>
-            <Link href="/workouts">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Workouts</Button>
-            </Link>
-            <Link href="/marketplace">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Marketplace</Button>
-            </Link>
-            <Link href="/progress">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Progress</Button>
-            </Link>
-            <Link href="/profile">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">Profile</Button>
-            </Link>
-            <Link href="/marketplace/cart">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-white/20 relative">
-                <ShoppingCart className="h-4 w-4 mr-1" />
-                Cart
-                {cart.length > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                    {cart.reduce((sum, item) => sum + item.quantity, 0)}
-                  </span>
-                )}
-              </Button>
-            </Link>
-          </nav>
-        </div>
-      </header>
+    <div className="min-h-screen bg-background">
+      <TopBar
+        title="Product Details"
+        subtitle="Marketplace"
+        showBack={true}
+        showCart={true}
+        onBackClick={() => router.push('/marketplace')}
+      />
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -262,7 +253,6 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                     disabled={!product.available}
                     onClick={handleAddToCart}
                   >
-                    <ShoppingCart className="h-5 w-5 mr-2" />
                     {product.available ? 'Add to Cart' : 'Out of Stock'}
                   </Button>
 

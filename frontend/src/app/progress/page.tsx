@@ -12,7 +12,7 @@ import { Dumbbell, TrendingUp, Calendar } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
 import type { WeeklySummary } from '@/lib/types';
 
-const fetcher = (url: string) => apiFetch(url);
+const fetcher = <T,>(url: string): Promise<T> => apiFetch<T>(url);
 
 export default function ProgressPage() {
   const router = useRouter();

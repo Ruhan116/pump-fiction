@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Dumbbell, Plus, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
 import type { WorkoutsResponse } from '@/lib/types';
 
-const fetcher = (url: string) => apiFetch(url);
+const fetcher = <T,>(url: string): Promise<T> => apiFetch<T>(url);
 
 export default function WorkoutsPage() {
   const router = useRouter();

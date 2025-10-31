@@ -6,6 +6,7 @@ export const API_ENDPOINTS = {
   users: `${API_BASE_URL}:8082/users`,
   workouts: `${API_BASE_URL}:8083/workouts`,
   marketplace: `${API_BASE_URL}:8084/products`,
+  chatbot: `${API_BASE_URL}:8085/chatbot`,
 } as const;
 
 // Token management
@@ -63,9 +64,9 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const accessToken = TokenStorage.getAccessToken();
 
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...options.headers,
+    ...(options.headers as Record<string, string>),
   };
 
   // Add auth header if token exists

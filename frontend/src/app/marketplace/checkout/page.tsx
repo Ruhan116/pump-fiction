@@ -10,7 +10,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Dumbbell, CreditCard, Loader2 } from 'lucide-react';
+import { CreditCard, Loader2 } from 'lucide-react';
+import TopBar from '@/components/TopBar';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -96,19 +97,12 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <div className="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
-              <Dumbbell className="h-8 w-8 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-white">Pump Fiction</h1>
-              <p className="text-sm text-white/80">Checkout</p>
-            </div>
-          </div>
-        </div>
-      </header>
+      <TopBar
+        title="Checkout"
+        subtitle="Complete your order"
+        showBack={true}
+        onBackClick={() => router.push('/marketplace/cart')}
+      />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h2 className="text-3xl font-bold mb-8">Checkout</h2>

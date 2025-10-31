@@ -26,7 +26,7 @@ const goalsSchema = z.object({
 
 type GoalsFormData = z.infer<typeof goalsSchema>;
 
-const fetcher = (url: string) => apiFetch(url);
+const fetcher = <T,>(url: string): Promise<T> => apiFetch<T>(url);
 
 export default function GoalsPage() {
   const router = useRouter();

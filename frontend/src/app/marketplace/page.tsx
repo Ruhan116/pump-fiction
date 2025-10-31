@@ -9,10 +9,11 @@ import { apiFetch, API_ENDPOINTS } from '@/lib/api-client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ShoppingBag, Search, Dumbbell, User } from 'lucide-react';
+import { ShoppingBag, Search, MessageSquare } from 'lucide-react';
 import type { ProductsResponse } from '@/lib/types';
+import TopBar from '@/components/TopBar';
 
-const fetcher = (url: string) => apiFetch(url);
+const fetcher = <T,>(url: string): Promise<T> => apiFetch<T>(url);
 
 export default function MarketplacePage() {
   const router = useRouter();
@@ -102,13 +103,13 @@ export default function MarketplacePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[hsl(var(--background))]">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-[hsl(var(--border))] bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
+      <header className="border-b border-border bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <div className="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
-              <Dumbbell className="h-8 w-8 text-white" />
+              <ShoppingBag className="h-8 w-8 text-white" />
             </div>
             <div>
               <h1 className="text-2xl font-bold text-white">Pump Fiction</h1>
@@ -277,6 +278,16 @@ export default function MarketplacePage() {
           </>
         )}
       </main>
+
+      {/* Floating Action Button - AI Chatbot */}
+      <Link href="/chatbot">
+        <button
+          className="fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-200 flex items-center justify-center z-50"
+          aria-label="Open AI Chat"
+        >
+          <MessageSquare className="w-7 h-7" />
+        </button>
+      </Link>
     </div>
   );
 }

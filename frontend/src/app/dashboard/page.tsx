@@ -8,10 +8,11 @@ import { useAuth } from '@/lib/auth-context';
 import { apiFetch, API_ENDPOINTS, TokenStorage } from '@/lib/api-client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Dumbbell, Apple, TrendingUp, Target, Plus } from 'lucide-react';
+import { Apple, TrendingUp, Target, Plus, MessageSquare, Dumbbell } from 'lucide-react';
 import type { Goals, WorkoutsResponse } from '@/lib/types';
+import TopBar from '@/components/TopBar';
 
-const fetcher = (url: string) => apiFetch(url);
+const fetcher = <T,>(url: string): Promise<T> => apiFetch<T>(url);
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -32,7 +33,7 @@ export default function DashboardPage() {
 
   // Fetch recent workouts
   const { data: workouts, error: workoutsError } = useSWR<WorkoutsResponse>(
-    userId ? `${API_ENDPOINTS.workouts}?page=0&size=5` : null,
+    userId ? `${API_ENDPOINTS.workouts}?userId=${userId}&page=0&size=5` : null,
     fetcher
   );
 
@@ -58,9 +59,9 @@ export default function DashboardPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[hsl(var(--background))]">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-[hsl(var(--border))] bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
+      <header className="border-b border-border bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
@@ -246,6 +247,16 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </main>
+
+      {/* Floating Action Button - AI Chatbot */}
+      <Link href="/chatbot">
+        <button
+          className="fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-200 flex items-center justify-center z-50"
+          aria-label="Open AI Chat"
+        >
+          <MessageSquare className="w-7 h-7" />
+        </button>
+      </Link>
     </div>
   );
 }

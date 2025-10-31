@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Dumbbell, User, Target, LogOut } from 'lucide-react';
 import type { UserProfile, Goals } from '@/lib/types';
 
-const fetcher = (url: string) => apiFetch(url);
+const fetcher = <T,>(url: string): Promise<T> => apiFetch<T>(url);
 
 export default function ProfilePage() {
   const router = useRouter();

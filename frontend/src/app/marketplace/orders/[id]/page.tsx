@@ -43,7 +43,7 @@ interface Order {
   createdAt: string;
 }
 
-const fetcher = (url: string) => apiFetch(url);
+const fetcher = <T,>(url: string): Promise<T> => apiFetch<T>(url);
 
 export default function OrderDetailsPage() {
   const router = useRouter();
